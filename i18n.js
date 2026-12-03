@@ -1,5 +1,5 @@
 /*!
- * Raia Scrub V2.0.4 - i18n.js
+ * Raia Scrub V2.0.5 - i18n.js
  * Dictionaries and language switcher. Default language: en.
  * Keys are dotted paths. Missing Indonesian keys fall back to English, then to the key itself.
  * Placeholders use {name}. Only trusted dictionary strings are inserted as HTML.
@@ -131,12 +131,13 @@
             'footer.tagline': 'Clean your files, protect your privacy.',
             'footer.privacyNote': 'All processing happens in your browser. No data is sent to any server.',
             'footer.builtWith': 'Built with privacy-first principles.',
-            'footer.donate': 'Buy us a coffee',
-            'footer.donateAria': 'Support Raia Scrub on Buy Me a Coffee',
-            'footer.privacyPolicy': 'Privacy Policy',
-            'footer.terms': 'Terms & Conditions',
-            'footer.cookiePolicy': 'Cookie Policy',
-            'footer.copyright': '© 2026 Haiere. Licensed under the MIT License.',
+            'footer.navLabel': 'Footer links',
+            'footer.privacy': 'Privacy',
+            'footer.terms': 'Terms',
+            'footer.connect': 'Connect',
+            'footer.donate': 'Donate',
+            'footer.donateAria': 'Donate to support Raia Scrub',
+            'footer.copyright': '©2026 Muhaajir Made With Love',
             'footer.logoAlt': 'Raia Scrub logo',
 
             'donate.text': 'Donate',
@@ -334,12 +335,13 @@
             'footer.tagline': 'Bersihkan file, lindungi privasimu.',
             'footer.privacyNote': 'Semua proses berjalan di browser kamu. Tidak ada data yang dikirim ke server.',
             'footer.builtWith': 'Dibuat dengan prinsip privasi sebagai prioritas utama.',
-            'footer.donate': 'Traktir kami kopi',
-            'footer.donateAria': 'Dukung Raia Scrub lewat Buy Me a Coffee',
-            'footer.privacyPolicy': 'Kebijakan privasi',
-            'footer.terms': 'Syarat & ketentuan',
-            'footer.cookiePolicy': 'Kebijakan cookie',
-            'footer.copyright': '© 2026 Haiere. Dilisensikan di bawah MIT License.',
+            'footer.navLabel': 'Tautan footer',
+            'footer.privacy': 'Privasi',
+            'footer.terms': 'Syarat',
+            'footer.connect': 'Hubungi',
+            'footer.donate': 'Donasi',
+            'footer.donateAria': 'Donasi untuk mendukung Raia Scrub',
+            'footer.copyright': '©2026 Muhaajir Made With Love',
 
             'footer.logoAlt': 'Logo Raia Scrub',
 

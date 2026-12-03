@@ -2,23 +2,23 @@
 
 # Raia Scrub
 
-**A privacy-first browser tool for inspecting and removing metadata from images and PDF files**
+**A privacy-first browser tool that removes hidden metadata from JPG, PNG and PDF files.**
 
-Remove potentially sensitive information from files before sharing them online, locally in your browser.
-
-<br />
-
-<a href="https://raia-scrub.haiere.workers.dev/">
-  <img src="https://img.shields.io/badge/Live_Demo-raia--scrub.haiere.workers.dev-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Open Raia Scrub" />
-</a>
-<a href="https://buymeacoffee.com/hajirstudio">
-  <img src="https://img.shields.io/badge/Support_the_Project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Support Raia Scrub on Buy Me a Coffee" />
-</a>
+Clean your files before you share them. Everything runs locally in your browser, so nothing is uploaded.
 
 <br />
 
-<img src="https://img.shields.io/badge/Version-2.0.4-brightgreen?style=flat-square" alt="Version 2.0.4" />
-<img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Status active" />
+<a href="https://hajir.is-a.dev/raia-scrub/">
+  <img src="https://img.shields.io/badge/Live_Demo-Open-3B82F6?style=for-the-badge" alt="Open the Raia Scrub live demo" />
+</a>
+<a href="https://hajir.is-a.dev/support">
+  <img src="https://img.shields.io/badge/Donate-Support_Raia_Scrub-FFDD00?style=for-the-badge" alt="Donate to support Raia Scrub" />
+</a>
+
+<br />
+
+<img src="https://img.shields.io/badge/Version-2.0.5-brightgreen?style=flat-square" alt="Version 2.0.5" />
+<img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Status: active" />
 <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
 
 <br />
@@ -33,319 +33,138 @@ Remove potentially sensitive information from files before sharing them online, 
 
 ---
 
-<div align="center">
-
-### Table of Contents
-
-<table>
-<tr>
-<td valign="top" width="33%">
-
-**Getting Started**
-
-- [Overview](#overview)
-- [What's New in v2.0.4](#whats-new-in-v204)
-- [Features](#features)
-- [Supported Formats](#supported-formats)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Usage](#usage)
-
-</td>
-<td valign="top" width="33%">
-
-**Reference**
-
-- [Project Structure](#project-structure)
-- [Languages](#languages)
-- [Privacy Model](#privacy-model)
-- [Security Considerations](#security-considerations)
-- [Limitations](#limitations)
-- [Troubleshooting](#troubleshooting)
-- [Additional Notes](#additional-notes)
-
-</td>
-<td valign="top" width="33%">
-
-**Community**
-
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [Development Setup](#development-setup)
-- [License](#license)
-- [Author and Support](#author-and-support)
-
-</td>
-</tr>
-</table>
-
-</div>
-
----
-
-## Overview
-
-> **Raia Scrub** is a client-side metadata inspection and removal tool for images and PDF files.
-
-The application provides a privacy report before processing, allowing you to review detected metadata and identify potentially sensitive fields.
-
-It can inspect and clean common metadata such as:
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-- GPS coordinates
-- Camera make and model
-- Capture dates and timestamps
-- Author and creator names
-
-</td>
-<td width="50%" valign="top">
-
-- Software and application information
-- Common document properties
-- Embedded creation and modification dates
-- Additional file-specific metadata fields
-
-</td>
-</tr>
-</table>
-
-### The main workflow
-
-| Step | Action |
-|:-:|---|
-| `1` | Select or drop files into the application |
-| `2` | Review detected metadata |
-| `3` | Scrub metadata from selected files |
-| `4` | Download cleaned files individually or as a ZIP archive |
-
-### Designed for
-
-Journalists ¬∑ Photographers ¬∑ Researchers ¬∑ Designers ¬∑ Developers ¬∑ Privacy-conscious users ¬∑ Anyone sharing images or documents online
-
-> [!IMPORTANT]
-> All core file processing happens **locally in your browser**. Files are not uploaded to a Raia Scrub backend.
-
----
-
-## What's New in v2.0.4
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Languages
-
-- Full interface in English and Bahasa Indonesia
-- Language switcher in the header and mobile menu
-- Dynamic text (status badges, progress, privacy report) updates immediately when the language changes
-- Default language is English. The choice is remembered in the browser
-
-### Interface
-
-- Typography moved to Sora for headings, Inter for body text, and JetBrains Mono for technical labels
-- All icons are inline SVG. Emoji have been removed from the interface
-- Progress bars animate with transforms for smoother rendering
-- Motion powered by GSAP and ScrollTrigger, with a non-animated fallback
-
-</td>
-<td width="50%" valign="top">
-
-### Accessibility
-
-- Focus-visible outlines on all interactive elements
-- Touch targets of at least 44 px
-- Full support for `prefers-reduced-motion`, including GSAP animations
-- Localized ARIA labels, alt text, and dialog titles
-
-### Structure
-
-- Application split into four files: `index.html`, `style.css`, `script.js`, and `i18n.js`
-- Processing logic is unchanged from v2.0.3
-- Updated SEO metadata, structured data, and footer version to `2.0.4`
-- Libraries are pinned to exact versions for predictable behavior
-
-</td>
-</tr>
-</table>
-
----
-
 ## Features
-
-<table>
-<tr>
-<td width="50%" valign="top">
 
 ### Processing
 
-- **Local processing**: File processing is performed in the browser
-- **Privacy report**: Detected metadata is displayed before scrubbing
-- **Sensitive-field highlighting**: Potentially sensitive entries are clearly identified
-- **One-click scrubbing**: Clean individual files or the entire queue
-- **Before-and-after preview**: Compare original and cleaned image files
-- **Bulk processing**: Process multiple files in one session
-- **ZIP download**: Download multiple cleaned files as one archive
+- **Local processing.** Files are read and cleaned inside your browser.
+- **Privacy report.** See every metadata field before you scrub a file.
+- **Sensitive-field highlighting.** Risky fields such as GPS, device model and author name are marked.
+- **One-click scrubbing.** Clean one file, or the whole queue with Scrub All.
+- **Before and after preview.** Compare the original image with the cleaned version.
+- **Bulk processing.** Work with up to 8 files in one session.
+- **ZIP download.** Download all cleaned files in one archive.
 
-</td>
-<td width="50%" valign="top">
+### Formats and limits
 
-### Formats and interface
-
-- **Image support**: JPG, JPEG, and PNG files
-- **PDF support**: Removes common PDF document properties
-- **Drag and drop**: Add files through the drop zone
-- **Bilingual interface**: English and Bahasa Indonesia
-- **Responsive interface**: Works across desktop and mobile layouts
-- **Offline-friendly workflow**: Processing continues after required resources have been cached
-- **No account required**: The core application does not require registration
-- **Donation support**: Optional Buy Me a Coffee link for users who want to help maintain the project
-
-</td>
-</tr>
-</table>
-
----
-
-## Supported Formats
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### Image formats
-
-- `.jpg`
-- `.jpeg`
-- `.png`
-
-</td>
-<td width="33%" valign="top">
-
-### Document formats
-
-- `.pdf`
-
-</td>
-<td width="33%" valign="top">
-
-### Processing limits
-
-- Up to **8 files** in one queue
-- Files up to **50 MB** each
-
-</td>
-</tr>
-</table>
-
-> [!NOTE]
-> These limits may change in future versions.
-
----
-
-## Requirements
-
-Raia Scrub requires:
-
-| Requirement | Details |
+| Type | Supported |
 |---|---|
-| **Browser** | A modern web browser with JavaScript enabled |
-| **Permissions** | Permission to read files selected by the user |
-| **Memory** | Enough memory for the size and number of files being processed |
+| Images | `.jpg`, `.jpeg`, `.png` |
+| Documents | `.pdf` |
+| Queue | Up to 8 files at a time |
+| File size | Up to 50 MB per file |
 
-**Recommended browsers:**
+### Interface
 
-Google Chrome ¬∑ Mozilla Firefox ¬∑ Microsoft Edge ¬∑ Apple Safari ¬∑ Other modern Chromium- or WebKit-based browsers
+- English and Bahasa Indonesia. The default language is English.
+- Works on phones, tablets and desktops.
+- Keyboard and screen reader friendly.
+- Respects the reduced motion setting.
+- No account, no sign-up, no installation.
 
-> [!NOTE]
-> An internet connection is required during the first page load, because JavaScript libraries and fonts are loaded from CDNs.
+### Privacy
+
+Raia Scrub has no backend. There is no upload endpoint and no database. The app only:
+
+- Reads the files you pick, in browser memory.
+- Writes cleaned copies in memory, then lets you download them.
+- Stores two small preferences in your browser: the cookie choice (`raia-cookie-consent`) and the language (`raia-lang`). Neither one holds file contents or metadata.
+
+The first page load fetches the libraries and fonts listed under [Credits](#credits). After that, the app can work offline.
+
+> [!WARNING]
+> Metadata removal does not guarantee that every hidden data structure is gone. For sensitive files, check the downloaded copy with a trusted metadata tool before you publish it.
+
+### What's new in v2.0.5
+
+- Motion now uses `gsap.matchMedia()`. Users who ask for reduced motion get no animation.
+- Every decorative icon is hidden from screen readers.
+- Footer updated: copyright line, Privacy, Terms, Connect and Donate links.
+- Links moved to `hajir.is-a.dev/raia-scrub`.
+- Font loading trimmed to the weights the app uses.
+- Spacing uses only the 4 px scale.
+- Headings use balanced line breaks.
+- Added a high-contrast mode for users who ask for more contrast.
+- Processing logic is unchanged from v2.0.4.
+
+---
+
+## Demo
+
+Try the hosted version at **[hajir.is-a.dev/raia-scrub](https://hajir.is-a.dev/raia-scrub/)**.
 
 ---
 
 ## Installation
 
-Raia Scrub does not require a traditional installation.
+Raia Scrub needs no installation. You can use it in two ways.
 
-### Use the Hosted Version
+### Option 1: Use the hosted version
 
-<div align="center">
+Open **[hajir.is-a.dev/raia-scrub](https://hajir.is-a.dev/raia-scrub/)** in a modern browser.
 
-**[raia-scrub.haiere.workers.dev](https://raia-scrub.haiere.workers.dev/)**
+### Option 2: Run it locally
 
-</div>
-
-### Run the Project Locally
-
-Download or clone the project, then open `index.html` in a modern browser.
+Clone the repository and serve the folder with a local web server.
 
 ```bash
 git clone https://github.com/haiere/raia-scrub.git
 cd raia-scrub
-```
-
-For the most consistent behavior, serve the folder with a local development server:
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-Python
-
-```bash
 python -m http.server 8000
 ```
 
-</td>
-<td width="33%" valign="top">
+Then open `http://localhost:8000` in your browser.
 
-Node.js
-
-```bash
-npx serve .
-```
-
-</td>
-<td width="33%" valign="top">
-
-PHP
-
-```bash
-php -S localhost:8000
-```
-
-</td>
-</tr>
-</table>
-
-Then open:
-
-```text
-http://localhost:8000
-```
+You can also run `npx serve .` (Node.js) or `php -S localhost:8000` (PHP) instead.
 
 > [!NOTE]
-> The browser must be able to reach the CDN resources (libraries, GSAP, and Google Fonts) during the initial load.
+> Opening `index.html` straight from disk can work, but a local server gives the most consistent results.
+
+### Requirements
+
+- A modern browser with JavaScript on: Chrome, Firefox, Edge or Safari.
+- An internet connection for the first load, because libraries and fonts come from CDNs.
 
 ---
 
 ## Usage
 
-1. Open Raia Scrub
-2. Choose a language from the header: EN or ID
-3. Drag files into the drop zone, or click the drop zone to browse for files
-4. Select one or more supported files
-5. Review the metadata report for each file
-6. Identify sensitive metadata fields
-7. Click **Scrub Now** to clean an individual file, or **Scrub All** to process the whole queue
-8. Review the before-and-after preview when available
-9. Click **Download Cleaned** to save an individual result
-10. Use **Download All ZIP** to download all cleaned files together
-11. Click **Clear All** to remove the current queue
+1. Open Raia Scrub.
+2. Pick a language in the header: EN or ID.
+3. Drag files into the drop zone, or click it to browse.
+4. Read the privacy report for each file.
+5. Click **Scrub Now** on one file, or **Scrub All** for the whole queue.
+6. Compare the before and after preview, when it appears.
+7. Click **Download Cleaned** to save one file, or **Download All ZIP** to save all of them.
+8. Click **Clear All** to empty the queue.
 
 > [!IMPORTANT]
-> The original files are not overwritten. Cleaned results are generated in memory and downloaded separately.
+> Your original files are never changed. Cleaned copies are made in memory and downloaded separately.
+
+### Limitations
+
+| Area | What to know |
+|---|---|
+| Proprietary fields | Some vendor-specific fields may not be recognized. |
+| XMP and embedded data | Some structures may remain. |
+| PDF content | Attachments, scripts, annotations and unusual objects may need a dedicated PDF tool. |
+| Image re-encoding | PNG files are re-encoded, which can change color profiles. |
+| Visible content | Text or faces inside an image are not metadata, so they stay. |
+| File names | A file name can still reveal information. |
+
+### Common problems
+
+**A file is not processed.** Check that the format is supported, the file is under 50 MB, the file is not corrupted or password-protected, and the browser has enough memory.
+
+**Metadata still appears after cleaning.** Some proprietary or nested metadata is not handled yet. Do not publish the file. Check it with another tool, and report the issue in the repository.
+
+**PDF cleaning is incomplete.** PDF metadata can live in many places. The app clears common document properties and the XMP stream. Unusual objects need a dedicated PDF sanitizer.
+
+**The language does not change.** Wait for the page to finish loading. Make sure the site can save data in your browser, and that no extension is changing the page text.
+
+**The app does not work offline.** The first load must fetch the CDN files. After that, the browser keeps them. If you need full offline use, download the files and point `index.html` at local copies.
+
+**The page feels slow.** Process fewer files at once, close unused tabs, and clear the queue before a new batch.
 
 ---
 
@@ -353,433 +172,104 @@ http://localhost:8000
 
 ```text
 raia-scrub/
-‚îú‚îÄ‚îÄ index.html    Page structure, SEO metadata, structured data, and content
-‚îú‚îÄ‚îÄ style.css     Design tokens, layout, components, states, and motion rules
-‚îú‚îÄ‚îÄ script.js     File handling, metadata analysis, scrubbing, ZIP, and UI logic
-‚îú‚îÄ‚îÄ i18n.js       English and Bahasa Indonesia dictionaries and the language switcher
-‚îî‚îÄ‚îÄ README.md     Project documentation
+©¿©§©§ index.html    Page structure, SEO metadata, structured data and content
+©¿©§©§ style.css     Design tokens, layout, components, states and motion rules
+©¿©§©§ script.js     File handling, metadata analysis, scrubbing, ZIP and UI logic
+©¿©§©§ i18n.js       English and Bahasa Indonesia dictionaries and language switcher
+©¿©§©§ README.md     Project documentation
+©∏©§©§ LICENSE       MIT License text
 ```
 
-The project has no build step. Each file is served as-is.
-
----
-
-## Languages
-
-The interface is available in two languages:
-
-| Code | Language | Status |
-|:-:|---|---|
-| `en` | English | Default |
-| `id` | Bahasa Indonesia | Complete |
-
-The language switcher is in the header on desktop and inside the menu on mobile. The selected language is saved in the browser under the key `raia-lang`. Text that is not part of the interface, such as file names and metadata values read from your files, is shown as found.
-
----
-
-## Privacy Model
-
-Raia Scrub is designed around client-side processing.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-During normal use
-
-- Files are selected by the user
-- Files are read by browser APIs
-- Metadata is inspected in the browser
-- Cleaning is performed in the browser
-- Cleaned files are generated in memory
-- Files are not uploaded to a Raia Scrub backend
-- No account is required
-- No analytics or advertising system is required for the core workflow
-
-</td>
-<td width="50%" valign="top">
-
-External resources
-
-The hosted application loads the following resources during the initial page load:
-
-- ExifReader (metadata parsing)
-- piexifjs (JPEG metadata removal)
-- pdf-lib (PDF processing)
-- JSZip (ZIP archive creation)
-- GSAP and ScrollTrigger (motion)
-- Google Fonts (Sora, Inter, JetBrains Mono)
-
-</td>
-</tr>
-</table>
-
-### Fully offline deployment
-
-If you need a fully offline deployment:
-
-1. Download and self-host the required dependencies and fonts
-2. Update the corresponding script and stylesheet references in `index.html`
-3. Serve the project through a local web server
-4. Test the application without an internet connection
-
-### Stored preferences
-
-The application stores two small preferences in the browser:
-
-- The cookie notice choice (`raia-cookie-consent`)
-- The language choice (`raia-lang`)
-
-Neither preference contains file contents or metadata.
-
----
-
-## Security Considerations
-
-Raia Scrub runs inside the browser security sandbox and only accesses files explicitly selected by the user.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-The application does
-
-- Only access files you explicitly select
-- Generate cleaned files from browser memory
-- Preserve original files (never overwrites)
-
-</td>
-<td width="50%" valign="top">
-
-The application does not
-
-- Scan unrelated files on your device
-- Require direct file-system access
-- Execute uploaded file content as application code
-- Require server-side file storage for the core workflow
-
-</td>
-</tr>
-</table>
-
-> [!WARNING]
-> For highly sensitive files, verify the output independently with a trusted metadata inspection tool before publishing.
-
----
-
-## Limitations
-
-Metadata removal is not an absolute guarantee that every hidden data structure has been removed.
-
-| Area | Possible limitation |
-|---|---|
-| Proprietary fields | May not be recognized |
-| XMP and embedded metadata | Some structures may remain |
-| PDF metadata | May contain data beyond standard document properties |
-| PDF attachments | Embedded attachments, scripts, annotations, thumbnails, or unusual objects may require specialized tools |
-| Image re-encoding | May affect quality or color profiles |
-| Browser support | Varies for some image and PDF structures |
-| Visible content | Metadata in visible text or image pixels cannot be removed by a metadata scrubber |
-| File and folder names | May still reveal information |
-| Post-download metadata | Metadata added after downloading the cleaned file may not be covered |
-
-> [!WARNING]
-> For maximum assurance, inspect the downloaded output independently before sharing it.
-
----
-
-## Troubleshooting
-
-<details>
-<summary><b>A file is not processed</b></summary>
-
-<br />
-
-Check that:
-
-- The file uses a supported format
-- The file is smaller than the size limit
-- The file is not corrupted
-- The file is not encrypted or password-protected
-- Your browser has enough available memory
-
-</details>
-
-<details>
-<summary><b>Metadata still appears</b></summary>
-
-<br />
-
-Some proprietary, embedded, or nested metadata may not be supported by the current cleaning implementation.
-
-Open the cleaned file in an independent metadata inspection tool. If sensitive information remains, do not publish the file, and report the issue to the project repository.
-
-</details>
-
-<details>
-<summary><b>PDF cleaning is incomplete</b></summary>
-
-<br />
-
-PDF metadata can exist in multiple structures. The application handles common document properties, but unusual XMP streams, embedded files, annotations, JavaScript actions, or custom objects may require a dedicated PDF sanitization workflow.
-
-</details>
-
-<details>
-<summary><b>The language does not change</b></summary>
-
-<br />
-
-Check that:
-
-- The page has fully loaded, including `i18n.js`
-- Browser storage is not blocked for the site, because the language choice is saved there
-- Browser extensions are not overriding page text
-
-</details>
-
-<details>
-<summary><b>The application does not work offline</b></summary>
-
-<br />
-
-The first load may require access to CDN-hosted dependencies and fonts.
-
-To support fully offline use:
-
-1. Download the required library and font files
-2. Store them locally with the application
-3. Replace the CDN URLs in `index.html` with local paths
-4. Serve the project through a local web server
-5. Test the application without an internet connection
-
-</details>
-
-<details>
-<summary><b>The page appears slow</b></summary>
-
-<br />
-
-Large images and multiple PDF files can require significant browser memory.
-
-Try:
-
-- Processing fewer files at once
-- Closing unused browser tabs
-- Using smaller source files
-- Running the application in a modern desktop browser
-- Clearing the queue before starting another batch
-
-</details>
-
-<details>
-<summary><b>Console errors appear</b></summary>
-
-<br />
-
-Open the browser developer console and check for:
-
-- Failed CDN requests
-- Unsupported file structures
-- Memory-related errors
-- Blocked local-file permissions
-- Missing or outdated library references
-
-</details>
-
----
-
-## Roadmap
-
-Potential future improvements include:
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-- Support for TIFF files
-- Support for HEIC and HEIF files
-- Additional image formats
-- More complete XMP and embedded-thumbnail removal
-- Improved PDF sanitization
-- Selective metadata-field removal
-
-</td>
-<td width="50%" valign="top">
-
-- Detailed field explanations
-- Metadata comparison before and after cleaning
-- Improved batch-processing performance
-- Additional languages beyond English and Bahasa Indonesia
-- Optional local installation package
-- Automated browser and privacy regression tests
-
-</td>
-</tr>
-</table>
+The project has no build step. Every file is served as it is.
 
 ---
 
 ## Contributing
 
-Contributions are welcome.
-
-You can contribute by
+Contributions are welcome. You can help by:
 
 - Reporting bugs
-- Improving metadata extraction
-- Improving metadata removal
+- Improving metadata detection and removal
 - Adding support for new formats
-- Improving accessibility
-- Improving browser compatibility
+- Improving accessibility and browser support
 - Improving translations
 - Improving documentation
 - Adding tests
-- Reviewing pull requests
 
-### Contribution workflow
+### How to contribute
 
-1. Fork the repository
-2. Create a feature branch:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. Make your changes
-4. Test the application locally
-5. Commit your changes:
-   ```bash
-   git commit -m "Describe your change"
-   ```
-6. Push your branch:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-7. Open a pull request
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/your-feature-name`
+3. Make your change and test it locally.
+4. Commit: `git commit -m "Describe your change"`
+5. Push: `git push origin feature/your-feature-name`
+6. Open a pull request.
 
 > [!IMPORTANT]
-> Please preserve the privacy-first, client-side nature of the project. New text should be added to both `en` and `id` in `i18n.js`.
+> Keep the app private and client-side. Add new text to both `en` and `id` in `i18n.js`.
 
----
+### Development
 
-## Development Setup
+Edit the files directly:
 
-Raia Scrub uses a static, no-build architecture with four source files: `index.html`, `style.css`, `script.js`, and `i18n.js`.
+1. Page structure: `index.html`
+2. Design tokens and components: `style.css`
+3. Behavior: `script.js`
+4. Text in both languages: `i18n.js`
 
-Development usually involves
+Suggested checks before a pull request:
 
-1. Editing the page structure in `index.html`
-2. Updating design tokens and components in `style.css`
-3. Updating behavior in `script.js`
-4. Adding or changing text in `i18n.js`, in both languages
-5. Testing the application in multiple browsers
-6. Testing image and PDF files with different metadata structures
-7. Verifying that original files are not modified
-8. Testing both online and offline workflows
-9. Checking mobile and desktop layouts
-10. Reviewing accessibility with keyboard navigation
+- JPG with GPS data, JPEG with camera data, PNG with text data, PDF with author data
+- Several files in one queue, and a file over the size limit
+- Corrupted file, and downloaded output inspection
+- Keyboard navigation and screen reader labels
+- Reduced motion, and language switch in English and Bahasa Indonesia
+- Layouts at 360, 768, 1024 and 1440 px wide
+- Offline behavior after the first load
 
-> [!NOTE]
-> No build step is required unless the project deployment configuration adds one.
+### Roadmap
 
-### Suggested testing checklist
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-‚òê JPG with GPS metadata
-‚òê JPEG with camera metadata
-‚òê PNG with text metadata
-‚òê PDF with author and producer fields
-‚òê Multiple files in one queue
-‚òê Maximum file-size behavior
-
-</td>
-<td width="50%" valign="top">
-
-‚òê Corrupted file behavior
-‚òê Downloaded output inspection
-‚òê Keyboard navigation
-‚òê Screen-reader labels
-‚òê Reduced-motion preference
-‚òê Language switch in English and Bahasa Indonesia
-‚òê Mobile layout
-‚òê Offline behavior after initial load
-
-</td>
-</tr>
-</table>
+- Support for TIFF, HEIC and HEIF files
+- More complete XMP and embedded-thumbnail removal
+- Better PDF sanitization
+- Choose which metadata fields to remove
+- Before and after comparison of the metadata
+- Faster batch processing
+- More languages
+- An optional local installer
+- Automated browser and privacy tests
 
 ---
 
 ## License
 
-Raia Scrub is released under the MIT License.
-
-See the `LICENSE` file for the full license text.
+Raia Scrub is released under the MIT License. See [LICENSE](LICENSE) for the full text.
 
 ---
 
-## Author and Support
+## Credits
 
-<div align="center">
+Raia Scrub is made by **Haiere & Hajir Studio**.
 
-Developed and maintained by Haiere and Hajir Studio
+Libraries and fonts used:
 
-<br />
+- [ExifReader](https://github.com/mattiasw/ExifReader) for reading metadata
+- [piexifjs](https://github.com/hMatoba/piexifjs) for cleaning JPEG metadata
+- [pdf-lib](https://github.com/Hopding/pdf-lib) for PDF processing
+- [JSZip](https://stuk.github.io/jszip/) for ZIP archives
+- [GSAP](https://gsap.com/) and ScrollTrigger for motion
+- [Google Fonts](https://fonts.google.com/): Sora, Inter and JetBrains Mono
 
-| Channel | Purpose |
-|---|---|
-| Bug reports and feature requests | Please use the project issue tracker |
-| Questions | Contact via the repository |
-| Support the project | Buy me a coffee |
-
-<br />
-
-<a href="https://buymeacoffee.com/hajirstudio">
-  <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" />
-</a>
-
-<br />
-<br />
-
-<sub>Your support keeps Raia Scrub free, ad-free, and privacy-focused. Thank you.</sub>
-
-</div>
-
----
-
-## Additional Notes
-
-- Raia Scrub is free to use
-- The project is provided without warranty
-- Processing happens locally in the browser during normal use
-- The hosted version loads dependencies from a CDN
-- Cleaned files should be independently verified before publication
-- The donation button is optional and does not interfere with the cleaning workflow
-- The application does not intentionally collect file contents, metadata, analytics, or tracking data
-- Please avoid including personal data, secrets, API keys, or private endpoints in issues and pull requests
+Support the project: **[hajir.is-a.dev/support](https://hajir.is-a.dev/support)**
 
 ---
 
 <div align="center">
 
-Made with care for safer file sharing.
+Å0Ñ82026 Muhaajir Made With Love
 
 <br />
 
-<a href="https://raia-scrub.haiere.workers.dev/">
-  <img src="https://img.shields.io/badge/Open_Raia_Scrub-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Open Raia Scrub" />
-</a>
-<a href="https://buymeacoffee.com/hajirstudio">
-  <img src="https://img.shields.io/badge/Support_the_Project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Support the Project" />
-</a>
-
-<br />
-<br />
-
-<sub>
-Last updated: November 2026 ¬∑ Raia Scrub v2.0.4
-</sub>
+[Privacy](https://hajir.is-a.dev/raia-footer/privacy) °§ [Terms](https://hajir.is-a.dev/raia-footer/terms) °§ [Connect](https://hajir.is-a.dev/connect) °§ [Donate](https://hajir.is-a.dev/support)
 
 </div>

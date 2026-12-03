@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Raia Scrub V2.0.4 - style.css
+   Raia Scrub V2.0.5 - style.css
    Design tokens, base, layout, components, states, motion.
    Palette and spacing follow the project design system (HAJIRPROMPT).
    ========================================================================== */
@@ -130,6 +130,7 @@ a { color: var(--accent-ink); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 p { margin: 0; }
 h1, h2, h3, h4 {
+    text-wrap: balance;
     margin: 0;
     font-family: var(--font-heading);
     font-weight: var(--fw-semibold);
@@ -273,7 +274,7 @@ button { font: inherit; color: inherit; }
     display: none;
     align-items: center;
     gap: var(--space-1);
-    padding: 2px var(--space-2);
+    padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-pill);
     background: var(--accent-soft);
     color: var(--accent-ink);
@@ -310,15 +311,15 @@ button { font: inherit; color: inherit; }
 /* Language switch */
 .lang-switch {
     display: inline-flex;
-    gap: 2px;
-    padding: 2px;
+    gap: var(--space-1);
+    padding: var(--space-1);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-pill);
     background: var(--bg-inset);
 }
 .lang-btn {
-    min-width: 40px;
-    min-height: 36px;
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
     padding: 0 var(--space-3);
     border: 0;
     border-radius: var(--radius-pill);
@@ -349,7 +350,7 @@ button { font: inherit; color: inherit; }
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 5px;
+    gap: var(--space-1);
     background: transparent;
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-sm);
@@ -570,7 +571,7 @@ button { font: inherit; color: inherit; }
     border-radius: var(--radius-md);
     background: rgba(212, 178, 122, 0.06);
 }
-.edu-icon { color: var(--accent-2); margin-top: 2px; }
+.edu-icon { color: var(--accent-2); margin-top: var(--space-1); }
 .edu-text {
     font-size: var(--fs-sm);
     color: var(--text-soft);
@@ -648,7 +649,7 @@ button { font: inherit; color: inherit; }
 }
 
 .btn-sm {
-    min-height: 36px;
+    min-height: var(--touch-min);
     padding: var(--space-1) var(--space-3);
     font-size: var(--fs-xs);
 }
@@ -732,7 +733,7 @@ button { font: inherit; color: inherit; }
     white-space: nowrap;
 }
 .card-filesize {
-    margin-top: 2px;
+    margin-top: var(--space-1);
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
     color: var(--text-faint);
@@ -1114,7 +1115,7 @@ button { font: inherit; color: inherit; }
     color: var(--text-faint);
 }
 .version-pill {
-    padding: 2px var(--space-3);
+    padding: var(--space-1) var(--space-3);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
@@ -1261,6 +1262,14 @@ button { font: inherit; color: inherit; }
     transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* ----- 13b. HIGH CONTRAST ----------------------------------------------- */
+@media (prefers-contrast: more) {
+    :root {
+        --border-soft: var(--border-strong);
+        --text-faint: var(--text-soft);
+    }
+}
 
 /* ----- 14. STATES & UTILITIES ------------------------------------------ */
 .empty-state {
